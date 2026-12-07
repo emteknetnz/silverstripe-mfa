@@ -137,6 +137,14 @@ class MemberExtension extends Extension implements PermissionProvider
     }
 
     /**
+     * Whether the user may send this member an account reset email, as the reset action of the REST admin checks.
+     */
+    public function canResetMFA(?Member $member = null): bool
+    {
+        return (bool) Permission::check(MemberExtension::MFA_ADMINISTER_REGISTERED_METHODS, 'any', $member);
+    }
+
+    /**
      * Provides the MFA view/reset permission for selection in the permission list in the CMS.
      *
      * @return array

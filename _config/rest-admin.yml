@@ -1,0 +1,14 @@
+---
+Name: mfa-rest-admin
+---
+SilverStripe\Admin\Api\ApiController:
+  resource_handlers:
+    - module: mfa
+      name: registered-methods
+      handler: SilverStripe\MFA\Api\RegisteredMethodHandler
+SilverStripe\Admin\Api\ActionRegistry:
+  actions:
+    - name: reset-mfa
+      classes: [SilverStripe\Security\Member]
+      can: canResetMFA
+      handler: SilverStripe\MFA\Api\ResetMfaHandler

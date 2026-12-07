@@ -16,6 +16,8 @@ use SilverStripe\Security\Security;
 
 class RegisteredMFAMethodListField extends FormField
 {
+    protected $schemaComponent = 'RegisteredMFAMethodListField';
+
     /**
      * {@inheritDoc}
      *
@@ -31,6 +33,20 @@ class RegisteredMFAMethodListField extends FormField
     public function Field($properties = array())
     {
         return $this->renderWith(RegisteredMFAMethodListField::class);
+    }
+
+    /**
+     * The data.layout reference of the REST admin, or an empty array when the user may not view the MFA config.
+     *
+     * @return array{member?: int}
+     */
+    public function getApiLayoutEntry(?Member $member): array
+    {
+        $owner = $this->getForm()?->getRecord();
+        if (!$member || !($owner instanceof Member) || !$owner->exists() || !$owner->currentUserCanViewMFAConfig()) {
+            return [];
+        }
+        return ['member' => (int) $owner->ID];
     }
 
     /**
